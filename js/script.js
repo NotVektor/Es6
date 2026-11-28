@@ -8,19 +8,19 @@ const lifes_display = document.getElementById("lifes_display");
 const hint_display = document.getElementById("hint_display");
 const btn_send = document.getElementById("btn_send");
 
-class Utente {
-    constructor(nome, password) {
-        this.nome = nome;
+class User {
+    constructor(name, password) {
+        this.name = name;
         this.password = password;
     }
 }
 
-const utenti = [
-    new Utente("ciccioGamer", "ciccio1"),
-    new Utente("icardi", "wandanara"),
-    new Utente("khaby", "tiktok"),
-    new Utente("rocco", "siffredi33"),
-    new Utente("anna", "tatangelo")
+const users = [
+    new User("ciccioGamer", "ciccio1"),
+    new User("icardi", "wandanara"),
+    new User("khaby", "tiktok"),
+    new User("rocco", "siffredi33"),
+    new User("anna", "tatangelo")
 ];
 
 // Source - https://stackoverflow.com/a/19454346
