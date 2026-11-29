@@ -89,5 +89,30 @@ newUser.addEventListener('click', () => {
     mode = (mode === Modes.Auth) ? Modes.Create : Modes.Auth;
     document.getElementById("title").textContent = mode;
     document.getElementById("formSubmit").textContent = mode;
+
+    // animatin
+    const items = Array.from(bg.children);
+
+    const firstPositions = items.map(item => {
+        return item.getBoundingClientRect();
+    });
+
+    bg.classList.toggle("flex-row-reverse");
+
+    items.forEach((item, index) => {
+        const first = firstPositions[index];
+        const last = item.getBoundingClientRect();
+
+        const dx = first.left - last.left;
+        const dy = first.top - last.top;
+
+        item.animate([
+            { transform: `translate(${dx}px, ${dy}px)` },
+            { transform: 'translate(0, 0)' }
+        ], {
+            duration: 500,
+            easing: 'ease-in-out'
+        });
+    });
 })
 
