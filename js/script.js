@@ -1,5 +1,6 @@
 import { User, Alert } from "./classes.js";
 
+const bg = document.getElementById("bg");
 const form = document.getElementById("form");
 const inputPassword = document.getElementById("inputPassword");
 const newUser = document.getElementById("new");
@@ -7,6 +8,13 @@ const togglePassword = document.getElementById("togglePassword");
 const toggleIcon = togglePassword.getElementsByTagName("i")[0]
 
 const alert = new Alert(document.getElementById("alert"));
+const minPwd = 8;
+// enum
+const Modes = Object.freeze({
+    Auth: "Accedi",
+    Create: "Registrati"
+});
+let mode = Modes.Auth;
 
 const users = [
     new User("ciccioGamer", "ciccio1"),
@@ -16,42 +24,70 @@ const users = [
     new User("anna", "tatangelo")
 ];
 
-togglePassword.addEventListener('click', () => {
-    const showing = inputPassword.type === "password"
-    inputPassword.type = showing? "text" : "password";
-    toggleIcon.classList.toggle("bi-eye");
-    toggleIcon.classList.toggle("bi-eye-slash-fill");
-    togglePassword.classList.toggle("btn-outline-secondary")
-    togglePassword.classList.toggle("btn-secondary")
-})
-
-function isValidUser(check_user) {
-    for (const user of users) {
-        if (check_user.equals(user))
-            return true;
-    }
-    return false;
-}
-
 form.addEventListener('submit', (event) => {
     event.preventDefault();
 
     const form_data = new FormData(form);
-    const input_user = new User(
+    const user = new User(
         form_data.get("username"),
         form_data.get("password")
     );
 
-    if (!isValidUser(input_user)) {
+    if (mode === Modes.Auth) {
+        if (users.some(u => u.equals(user))) {
+            alert.show("success", "Accesso effettuato con successo!");
+            return
+        }
+
         alert.show("danger", "Password e/o utente non valido!");
-        inputPassword.value = "";
-        // pulizia con password sbagliata
-    } else {
-        alert.show("success", "Accesso effettuato con successo!");
+        inputPassword.value = "";   // pulizia con password sbagliata
+        return;
     }
+
+    // if (mode === Modes.Create)
+    if (users.some(u => u.username == user.username)) {
+        alert.show("warning", "Username gia in uso!");
+        return;
+    }
+    if (user.password.lenght < minPwd) {
+        alert.show("warning", "Password troppo corta! (Deve essere di almeno " + minPwd + " caratteri)");
+        return;
+    }
+    const hasUppercase = /[A-Z]/.test(user.password);
+    const hasLowercase = /[a-z]/.test(user.password);
+    const hasNumber = /\d/.test(user.password);
+    const hasSymbol = /[!@#$%^&*()_\-+=\[\]{}:;,.?]/.test(user.password);
+
+    if (!(hasUppercase && hasLowercase && hasNumber && hasSymbol)) {
+        alert.show("warning", "La password deve includere almeno una lettara maiuscola, minuscola, cifra e simbolo!");
+        return;
+    }
+    if (password.startsWith(" ") || password.endsWith(" ")) {
+        alert.show("warning", "La password non puo iniziare o terminare con uno spazio!");
+        return;
+    }
+
+    alert.show("success", "Account creato con successo!");
+    users.push(user);
+    console.log(users);
 });
 
+togglePassword.addEventListener('click', () => {
+    // change password display
+    inputPassword.type = (inputPassword.type === "password") ? "text" : "password";
+
+    // change icon and btn
+    toggleIcon.classList.toggle("bi-eye");
+    toggleIcon.classList.toggle("bi-eye-slash-fill");
+    togglePassword.classList.toggle("btn-outline-secondary");
+    togglePassword.classList.toggle("btn-secondary");
+})
+
 newUser.addEventListener('click', () => {
-    alert.show("warning", "Funzione non implementata");
+    alert.hide();
+    newUser.textContent = mode;
+    mode = (mode === Modes.Auth) ? Modes.Create : Modes.Auth;
+    document.getElementById("title").textContent = mode;
+    document.getElementById("formSubmit").textContent = mode;
 })
 
