@@ -1,5 +1,6 @@
 * {
-    transition: all 0.2s;
+    transition: all 0.5s;
+    overflow: hidden;
 }
 
 #bg {
@@ -16,7 +17,7 @@
     text-align: center;
 }
 
-#form {
+#form_box {
     background-color: rgba(39, 37, 47, 0.7);
     border: 1px solid rgba(52, 50, 63);
     border-radius: 1rem;

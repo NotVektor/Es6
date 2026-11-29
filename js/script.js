@@ -1,19 +1,12 @@
-const btn_info = document.getElementById("btn_info");
-const p_info = document.getElementById("p_info");
-const btn_play = document.getElementById("btn_play");
-const div_game = document.getElementById("div_game");
-const nofification_div = document.getElementById("nofification_div");
-const history_display = document.getElementById("history_display");
-const lifes_display = document.getElementById("lifes_display");
-const hint_display = document.getElementById("hint_display");
-const btn_send = document.getElementById("btn_send");
+import { User, Alert } from "./classes.js";
 
-class User {
-    constructor(name, password) {
-        this.name = name;
-        this.password = password;
-    }
-}
+const form = document.getElementById("form");
+const inputPassword = document.getElementById("inputPassword");
+const newUser = document.getElementById("new");
+const togglePassword = document.getElementById("togglePassword");
+const toggleIcon = togglePassword.getElementsByTagName("i")[0]
+
+const alert = new Alert(document.getElementById("alert"));
 
 const users = [
     new User("ciccioGamer", "ciccio1"),
@@ -23,11 +16,42 @@ const users = [
     new User("anna", "tatangelo")
 ];
 
-// Source - https://stackoverflow.com/a/19454346
-// Posted by Overcode, modified by community. See post 'Timeline' for change history
-// Retrieved 2026-11-23, License - CC BY-SA 4.0
+togglePassword.addEventListener('click', () => {
+    const showing = inputPassword.type === "password"
+    inputPassword.type = showing? "text" : "password";
+    toggleIcon.classList.toggle("bi-eye");
+    toggleIcon.classList.toggle("bi-eye-slash-fill");
+    togglePassword.classList.toggle("btn-outline-secondary")
+    togglePassword.classList.toggle("btn-secondary")
+})
 
-document.getElementById("#form").submit(function(e) {
-    e.preventDefault();
-}); 
+function isValidUser(check_user) {
+    for (const user of users) {
+        if (check_user.equals(user))
+            return true;
+    }
+    return false;
+}
+
+form.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const form_data = new FormData(form);
+    const input_user = new User(
+        form_data.get("username"),
+        form_data.get("password")
+    );
+
+    if (!isValidUser(input_user)) {
+        alert.show("danger", "Password e/o utente non valido!");
+        inputPassword.value = "";
+        // pulizia con password sbagliata
+    } else {
+        alert.show("success", "Accesso effettuato con successo!");
+    }
+});
+
+newUser.addEventListener('click', () => {
+    alert.show("warning", "Funzione non implementata");
+})
 
