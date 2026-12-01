@@ -84,38 +84,42 @@ togglePassword.addEventListener('click', () => {
 })
 
 async function handle_mode_change(duration) {
-    await alert.hide();
+    if (window.matchMedia("(min-width: 768px)").matches) {
+        await alert.hide();
 
-    // ####### animation ########//
-    const items = Array.from(bg.children);
+        // ####### animation ########//
+        const items = Array.from(bg.children);
 
-    //get start pos and end pos
-    const firstPositions = items.map(item => {
-        return item.getBoundingClientRect();
-    });
-    //toggle class
-    bg.classList.toggle("flex-row-reverse");
-
-    //animate
-    items.forEach((item, index) => {
-        const first = firstPositions[index];
-        const last = item.getBoundingClientRect();
-
-        //swap distance
-        const dx = first.left - last.left;
-        const dy = first.top - last.top;
-
-        item.animate([
-            { transform: `translate(${dx}px, ${dy}px)` },
-            { transform: 'translate(0, 0)' }
-        ], { 
-            duration: duration,
-            easing: 'cubic-bezier(0.86, -0.2, 0.17, 1.2)',
-            fill: 'both'
+        //get start pos and end pos
+        const firstPositions = items.map(item => {
+            return item.getBoundingClientRect();
         });
-    });
+        //toggle class
+        bg.classList.toggle("flex-row-reverse");
 
-    await sleep(duration/2)
+        //animate
+        items.forEach((item, index) => {
+            const first = firstPositions[index];
+            const last = item.getBoundingClientRect();
+
+            //swap distance
+            const dx = first.left - last.left;
+            const dy = first.top - last.top;
+
+            item.animate([
+                { transform: `translate(${dx}px, ${dy}px)` },
+                { transform: 'translate(0, 0)' }
+            ], { 
+                duration: duration,
+                easing: 'cubic-bezier(0.86, -0.2, 0.17, 1.2)',
+                fill: 'both'
+            });
+        });
+
+        await sleep(duration/2)
+    } else {
+        alert.hide()
+    }
 
     // change text
     newUser.textContent = mode;
