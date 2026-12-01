@@ -1,12 +1,12 @@
 * {
     transition: all 0.5s;
-    overflow: hidden;
 }
 
 #bg {
     background-image: url(https://github.com/vinceliuice/Elegant-grub2-themes/blob/main/backgrounds/background-mojave.jpeg?raw=true);
     background-size: cover;
     background-position: 50%;
+    overflow: hidden;
 }
 
 .vertainer {
@@ -23,6 +23,10 @@
     border-radius: 1rem;
     box-shadow: 0 0.5rem 1rem rgba(97, 97, 97, 0.15);
     backdrop-filter: blur(7px);
+}
+
+#alert {
+    overflow: hidden;
 }
 
 .hidden {
