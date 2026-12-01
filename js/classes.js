@@ -36,6 +36,6 @@ export class Alert {
 
 }
 
-async function sleep(milliseconds) {
+export async function sleep(milliseconds) {
     await new Promise(r => setTimeout(r, milliseconds));
 }

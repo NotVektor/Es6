@@ -1,4 +1,4 @@
-import { User, Alert } from "./classes.js";
+import { User, Alert, sleep } from "./classes.js";
 
 const bg = document.getElementById("bg");
 const form = document.getElementById("form");
@@ -83,36 +83,48 @@ togglePassword.addEventListener('click', () => {
     togglePassword.classList.toggle("btn-secondary");
 })
 
-newUser.addEventListener('click', () => {
-    alert.hide();
-    newUser.textContent = mode;
-    mode = (mode === Modes.Auth) ? Modes.Create : Modes.Auth;
-    document.getElementById("title").textContent = mode;
-    document.getElementById("formSubmit").textContent = mode;
+async function handle_mode_change(duration) {
+    await alert.hide();
 
-    // animatin
+    // ####### animation ########//
     const items = Array.from(bg.children);
 
+    //get start pos and end pos
     const firstPositions = items.map(item => {
         return item.getBoundingClientRect();
     });
-
+    //toggle class
     bg.classList.toggle("flex-row-reverse");
 
+    //animate
     items.forEach((item, index) => {
         const first = firstPositions[index];
         const last = item.getBoundingClientRect();
 
+        //swap distance
         const dx = first.left - last.left;
         const dy = first.top - last.top;
 
         item.animate([
             { transform: `translate(${dx}px, ${dy}px)` },
             { transform: 'translate(0, 0)' }
-        ], {
-            duration: 500,
-            easing: 'ease-in-out'
+        ], { 
+            duration: duration,
+            easing: 'cubic-bezier(0.86, -0.2, 0.17, 1.2)',
+            fill: 'both'
         });
     });
+
+    await sleep(duration/2)
+
+    // change text
+    newUser.textContent = mode;
+    mode = (mode === Modes.Auth) ? Modes.Create : Modes.Auth;
+    document.getElementById("title").textContent = mode;
+    document.getElementById("formSubmit").textContent = mode;
+}
+
+newUser.addEventListener('click', () => {
+    handle_mode_change(1000);
 })
 
