@@ -3,7 +3,7 @@
 }
 
 #bg {
-    background-image: url(https://github.com/vinceliuice/Elegant-grub2-themes/blob/main/backgrounds/background-mojave.jpeg?raw=true);
+    background-image: url(../images/background-mojave.jpeg);
     background-size: cover;
     background-position: 50%;
     overflow: hidden;
