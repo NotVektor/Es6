@@ -12,8 +12,9 @@ export class User {
 }
 
 export class Alert {
-    constructor(element) {
+    constructor(element, is_hidden) {
         this.element = element;
+        this.shown = is_hidden;
     }
 
     clean() {
@@ -22,9 +23,11 @@ export class Alert {
     }
 
     async hide() {
+        if (!this.shown) return;
         this.element.classList.add("hidden");
         await sleep(200);
         this.clean();
+        this.shown = false;
     }
 
     show(type, text) {
@@ -32,6 +35,7 @@ export class Alert {
         this.clean();
         this.element.classList.add("alert-" + type);
         this.element.textContent = text;
+        this.shown = true;
     }
 
 }
